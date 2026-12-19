@@ -1,6 +1,10 @@
 /* React kütüphanesinden useState'i import et */
+import { useState } from "React";
 /* İlgili dosyadan sampleData'yı import et */
+import sampleData from "./sampleData";
 /* İlgili dosyadan PostList'i import et */
+import PostList from "./components/PostList";
+
 import "./App.css";
 
 function App() {
