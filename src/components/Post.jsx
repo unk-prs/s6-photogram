@@ -3,22 +3,25 @@ import { HandsClappingIcon } from "@phosphor-icons/react";
 import PostComment from "./PostComment";
 
 /* PostList componentı bu componenta props olarak ne gönderiyor, incele ve kodun geri kalanını buna göre düzenle. */
-export default function Post(/* burada ne olmalı? */) {
+export default function Post({item, onClap}) {
   return (
     <div className="post">
-      <img src="" /> {/* imageUrl */}
+      <img src={item.imageUrl} alt="" /> {/* imageUrl */}
       <div className="post-header">
-        <span className="post-owner"></span> {/* username */}
+        <span className="post-owner">{item.username}</span> {/* username */}
         <span>&middot;</span>
-        <span className="post-date"></span> {/* timestamp */}
+        <span className="post-date">{item.timestamp}</span> {/* timestamp */}
         {/* buttona onClick ver, burada onClap'i post'un id'sini vererek kullan. */}
-        <button className="post-clap">
+        <button className="post-clap" onClick={() => onClap(item.id)}>
           <HandsClappingIcon />
-          <span></span> {/* claps sayısı */}
+          <span>{item.claps}</span> {/* claps sayısı */}
         </button>
       </div>
       <div className="post-comments">
-        {/*
+        {item.comments.map((comment) => (
+          <PostComment key={comment.id} comment={comment} />
+        ))
+          /*
           Postun comments arrayini, PostComment ve map metodu kullanarak listele.
           - key vermeyi unutma, değer olarak id'yi kullanabilirsin.
           - map metodu ve key kullanımını PostList dosyasından öğrenebilirsin.
