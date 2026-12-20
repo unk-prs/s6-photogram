@@ -1,5 +1,5 @@
 /* React kütüphanesinden useState'i import et */
-import { useState } from "React";
+import React from "react";
 /* İlgili dosyadan sampleData'yı import et */
 import sampleData from "./sampleData";
 /* İlgili dosyadan PostList'i import et */
@@ -9,6 +9,7 @@ import "./App.css";
 
 function App() {
   /* Bir state oluştur, sampleData bu state'in başlangıç değeri olmalı  */
+  const [posts, setPosts] = React.useState(sampleData);
 
   function handleClap(postId) {
     /*
@@ -22,6 +23,10 @@ function App() {
       clappedItem.claps = clappedItem.claps + 1;
       setPlace(copyState);
     */
+    const copyState = [...posts];
+    const clappedItem = copyState.filter((item) => item.id === postId)[0];
+    clappedItem.claps = clappedItem + 1;
+    setPosts(copyState);
   }
 
   return (
@@ -34,7 +39,8 @@ function App() {
         PostList, map ve key işini KENDİ İÇİNDE yapıyor (orada değişiklik yok) —
         sen sadece gerekli props'ları gönder. Hangi props'ları beklediğini
         görmek için PostList dosyasını incele.
-      */}
+      */<PostList items={posts} clapAction = {handleClap} />
+      }
     </div>
   );
 }
