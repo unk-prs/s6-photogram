@@ -6,7 +6,7 @@ import PostComment from "./PostComment";
 export default function Post({item, onClap}) {
   return (
     <div className="post">
-      <img src={item.imageUrl} alt="" /> {/* imageUrl */}
+      <img src={item.imageUrl} /> {/* imageUrl */}
       <div className="post-header">
         <span className="post-owner">{item.username}</span> {/* username */}
         <span>&middot;</span>
